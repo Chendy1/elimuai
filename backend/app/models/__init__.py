@@ -24,6 +24,7 @@ from app.models.curriculum import (
     Unit,
 )
 from app.models.learner import ConsentRecord, Learner
+from app.models.lesson import Lesson, LessonSection
 from app.models.rbac import Role, UserRole
 from app.models.user import User
 
@@ -44,6 +45,8 @@ __all__ = [
     "LearningArea",
     "LearningExperience",
     "LearningOutcome",
+    "Lesson",
+    "LessonSection",
     "PasswordResetToken",
     "PertinentContemporaryIssue",
     "Role",

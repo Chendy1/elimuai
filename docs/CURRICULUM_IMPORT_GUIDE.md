@@ -60,3 +60,11 @@ Then run `propose` (section 5) with the printed version id, and open **http://lo
 For each learning area, strand and sub-strand: pick it on the left, compare the draft record with the **source page** shown beside it (Previous and Next page buttons follow a table across pages), then choose **Approve**, **Needs changes** or **Mark in review**. A comment is optional; approving without one keeps the importer's notes. Curriculum admins and super admins can fix wrong values with **Edit record** on a sub-strand (one box per list; separate experiences with a blank line). Saving sends the record back to draft, so it must be reviewed again.
 
 Publishing (curriculum admins and super admins only) is refused until every learning area, strand and sub-strand is approved **and** every source has its licence recorded as `granted`. The page tells you what is still missing.
+
+## 7. See it as a learner would (Phase 4.1)
+
+On the review screen, **Preview as a learner** opens `/learn?version=VERSION_ID&grade=6`. Reviewers and admins can preview any version, draft included; learners only ever see a published one. Each topic page shows its source line, which is how the permission letter promises attribution.
+
+## 8. Lessons (Phase 4.2a)
+
+On the review screen, a sub-strand now has a **Lessons for this topic** panel. Curriculum admins can **Add lesson** (title plus sections of plain text) and **Edit lesson**; reviewers and admins can **Approve lesson**, **Lesson needs changes** or **Mark lesson in review**. Approved lessons appear under the topic for learners once the curriculum version is published; before that, use **Preview as a learner**. Learners see where a lesson came from ("Written by ElimuAI", or "Drafted with AI and checked by a reviewer").

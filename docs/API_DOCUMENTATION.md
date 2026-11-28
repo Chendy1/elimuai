@@ -65,3 +65,20 @@ Learner reads (signed in, published only): GET `/curriculum/grades`, `/curriculu
 
 ### Editing (Phase 3.4)
 `PATCH /admin/curriculum/sub-strands/{id}` and `PATCH /admin/curriculum/strands/{id}` (`curriculum:manage` + CSRF). Only the fields sent change; a list that is sent replaces the whole list. Any edit resets the record to `draft`, writes a `curriculum.*_edited` audit event (field names only) and is refused on published or archived versions.
+
+### Learner reads and staff preview (Phase 4.1)
+`GET /curriculum/grades`, `/curriculum/grades/{level}/learning-areas`, `/curriculum/learning-areas/{id}` show only the published version, only approved and non-archived content, and only to signed-in users. Reviewers and admins may add `?version_id=` to preview ANY version (draft included); anyone else gets 403. The area response also lists `sources` (title and publisher, never licence details) for attribution and, for previews, the version's label and status.
+
+## Lessons (Phase 4.2a)
+
+Lessons are ElimuAI-created material attached to a sub-strand; they are never official curriculum content. Sections are plain text (kinds: introduction, explanation, example, kenyan_example, activity, summary). Each lesson has an `origin` (`elimuai_authored` or `ai_generated`), a `revision` and a review status. Learners see a lesson only when it is **approved**, its curriculum version is **published**, and its learning area is not archived. Lessons are not locked with the curriculum version, so they can be added or revised after publishing, and any edit sends a lesson back to draft.
+
+| Method and path | Permission | Purpose |
+|---|---|---|
+| GET `/admin/lessons?sub_strand_id=` | `content:review` | list lessons of a sub-strand with status |
+| GET `/admin/lessons/{id}` | `content:review` | lesson with sections |
+| POST `/admin/lessons` | `curriculum:manage` + CSRF | create (draft) |
+| PATCH `/admin/lessons/{id}` | `curriculum:manage` + CSRF | edit; revision +1, back to draft |
+| POST `/admin/lessons/{id}/review` | `content:review` + CSRF | `{status, comment?}`; omitting the comment keeps the old one |
+| GET `/curriculum/sub-strands/{id}/lessons` | signed in | approved lessons (staff `?version_id=` preview shows all with status) |
+| GET `/curriculum/lessons/{id}` | signed in | lesson with sections, origin and its topic |
