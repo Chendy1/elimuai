@@ -14,6 +14,7 @@ from app.db.session import get_db
 from app.models import CurriculumVersion
 from app.services import auth as auth_service
 from app.services import curriculum as svc
+from app.services import lessons as lessons_service
 from app.services.auth import AuthContext
 
 router = APIRouter(prefix="/curriculum", tags=["curriculum"])
@@ -61,5 +62,24 @@ def learning_area(area_id: uuid.UUID, curriculum: str = Query(DEFAULT_CODE, max_
     version, _ = resolve_version(db, ctx, curriculum, version_id)
     try:
         return svc.public_area_tree(db, version, area_id)
+    except svc.NotFound:
+        raise HTTPException(status_code=404, detail="Not found.")
+
+
+@router.get("/sub-strands/{sub_strand_id}/lessons")
+def sub_strand_lessons(sub_strand_id: uuid.UUID, curriculum: str = Query(DEFAULT_CODE, max_length=50),
+                       version_id: uuid.UUID | None = None,
+                       ctx: AuthContext = Depends(get_session_context), db: Session = Depends(get_db)):
+    version, preview = resolve_version(db, ctx, curriculum, version_id)
+    return lessons_service.learner_lessons(db, version, sub_strand_id, preview)
+
+
+@router.get("/lessons/{lesson_id}")
+def lesson(lesson_id: uuid.UUID, curriculum: str = Query(DEFAULT_CODE, max_length=50),
+           version_id: uuid.UUID | None = None,
+           ctx: AuthContext = Depends(get_session_context), db: Session = Depends(get_db)):
+    version, preview = resolve_version(db, ctx, curriculum, version_id)
+    try:
+        return lessons_service.learner_lesson(db, version, lesson_id, preview)
     except svc.NotFound:
         raise HTTPException(status_code=404, detail="Not found.")

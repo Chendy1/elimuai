@@ -7,6 +7,7 @@ import type { Found, NodeKind } from "@/lib/curriculumTree";
 import type { ReviewStatus } from "@/lib/types";
 import StatusBadge from "./StatusBadge";
 import SourcePanel from "./SourcePanel";
+import LessonsPanel from "./LessonsPanel";
 import SubStrandEditor from "./SubStrandEditor";
 
 function List({ title, items }: { title: string; items: string[] }) {
@@ -114,6 +115,8 @@ export default function NodeDetail({
           {sub.link_to_other_areas ? <List title="Link to other learning areas" items={[sub.link_to_other_areas]} /> : null}
         </div>
       ) : null}
+
+      {sub && !editing ? <LessonsPanel key={sub.id} subStrandId={sub.id} csrf={csrf} canManage={canEdit} canReview={canReview} /> : null}
 
       {kind === "strand" && found.strand!.rubric.length > 0 ? (
         <div className="space-y-2 rounded-xl bg-white p-5 shadow-card">

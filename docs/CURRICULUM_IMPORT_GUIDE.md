@@ -64,3 +64,7 @@ Publishing (curriculum admins and super admins only) is refused until every lear
 ## 7. See it as a learner would (Phase 4.1)
 
 On the review screen, **Preview as a learner** opens `/learn?version=VERSION_ID&grade=6`. Reviewers and admins can preview any version, draft included; learners only ever see a published one. Each topic page shows its source line, which is how the permission letter promises attribution.
+
+## 8. Lessons (Phase 4.2a)
+
+On the review screen, a sub-strand now has a **Lessons for this topic** panel. Curriculum admins can **Add lesson** (title plus sections of plain text) and **Edit lesson**; reviewers and admins can **Approve lesson**, **Lesson needs changes** or **Mark lesson in review**. Approved lessons appear under the topic for learners once the curriculum version is published; before that, use **Preview as a learner**. Learners see where a lesson came from ("Written by ElimuAI", or "Drafted with AI and checked by a reviewer").

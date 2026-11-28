@@ -5,8 +5,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { attribution, learnHref, previewQuery, type LearnSubStrand, type LearnTree } from "@/lib/learn";
+import type { LearnerLesson } from "@/lib/lessons";
 
-function Overview({ sub }: { sub: LearnSubStrand }) {
+function Overview({ sub, lessons, lessonHref }: { sub: LearnSubStrand; lessons: LearnerLesson[] | null; lessonHref: (id: string) => string }) {
   return (
     <section aria-label="Topic overview" className="space-y-5 rounded-2xl bg-white p-6 shadow-card">
       <h2 className="text-2xl font-bold text-forest">{sub.number + " " + sub.name}</h2>
@@ -41,7 +42,22 @@ function Overview({ sub }: { sub: LearnSubStrand }) {
           </ul>
         </div>
       ) : null}
-      <p className="rounded-xl bg-sage px-4 py-3 text-deep">Lessons for this topic are coming soon.</p>
+      {lessons && lessons.length > 0 ? (
+        <div>
+          <h3 className="text-lg font-bold text-deep">Lessons</h3>
+          <ul aria-label="Lessons" className="mt-2 space-y-2">
+            {lessons.map((l) => (
+              <li key={l.id}>
+                <Link href={lessonHref(l.id)} className="block rounded-xl bg-sage px-4 py-3 font-semibold text-forest hover:bg-sage/70">
+                  {l.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : lessons ? (
+        <p className="rounded-xl bg-sage px-4 py-3 text-deep">Lessons for this topic are coming soon.</p>
+      ) : null}
     </section>
   );
 }
@@ -54,6 +70,7 @@ export default function AreaView({ areaId }: { areaId: string }) {
   const [tree, setTree] = useState<LearnTree | null>(null);
   const [error, setError] = useState("");
   const [selected, setSelected] = useState<string | null>(params.get("sub"));
+  const [lessons, setLessons] = useState<LearnerLesson[] | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -73,6 +90,18 @@ export default function AreaView({ areaId }: { areaId: string }) {
       cancelled = true;
     };
   }, [router, areaId, version]);
+
+  useEffect(() => {
+    setLessons(null);
+    if (!selected) return;
+    let cancelled = false;
+    api<LearnerLesson[]>(`/curriculum/sub-strands/${selected}/lessons${previewQuery(version)}`).then((r) => {
+      if (!cancelled) setLessons(r.ok && r.data ? r.data : []);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [selected, version]);
 
   if (error) return <p className="rounded-xl bg-sage px-4 py-3 text-deep">{error}</p>;
   if (!tree) return <p className="text-muted">Loading...</p>;
@@ -126,7 +155,11 @@ export default function AreaView({ areaId }: { areaId: string }) {
         </nav>
         <div>
           {current ? (
-            <Overview sub={current} />
+            <Overview
+              sub={current}
+              lessons={lessons}
+              lessonHref={(id) => learnHref(`/learn/lesson/${id}`, { version, learner })}
+            />
           ) : (
             <p className="rounded-xl bg-sage px-4 py-3 text-deep">Choose a topic on the left to see what it covers.</p>
           )}

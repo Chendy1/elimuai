@@ -1,6 +1,7 @@
 # PROJECT_STATE
 
-**Current:** Phase 4.1 (learner navigation: Learn page, subject page, topic overview, staff preview, source attribution) delivered, awaiting verification. PR #9 (PDF import, parser, review screens, editing) merged to main with CI green.
+**Current:** Phase 4.2a (lessons: schema, authoring, review, learner lesson page) delivered, awaiting verification. 4.1 awaiting merge. Owner accepted defaults for lesson drafting: AI-assisted drafts only through the review workflow, labelled; swappable provider; cost ceiling placeholder USD 0.10 per active learner per month.
+**Next:** 4.2b AI-assisted lesson drafting (provider adapter, fake provider for tests, real provider via environment key), then 4.3 saved lessons and completion tracking, then Phase 5 tutor.
 **Decision (owner):** KICD permission will be requested before deployment/go-live. Until then curriculum data stays in the local development database only; the publishing gate stays enforced in code. Draft letter prepared.
 **Next:** 3.2c English parser (themes layout), content editing screen, then Phase 4 (lessons and learner navigation).
 
