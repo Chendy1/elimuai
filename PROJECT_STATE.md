@@ -1,6 +1,8 @@
 # PROJECT_STATE
 
-**Current:** Phase 3.4 (edit sub-strands and strands; edit form in the review screen) delivered, awaiting verification. 3.2/3.3 verified by owner up to the dry run (113 backend tests, 97 outcomes parsed); review screens and frontend tests still to be confirmed.
+**Current:** Phase 4.2b (AI-assisted lesson drafting with provider adapter, fake provider default, budget, rate limit, usage log) delivered, awaiting verification. 4.1 and 4.2a merged.
+**AI decision:** fake provider by default. A real provider (Anthropic adapter exists, untested live) is only enabled by the owner via .env, after deciding whether sending curriculum text to it is acceptable before KICD permission.
+**Next:** 4.3 saved lessons and completion tracking, then Phase 5 (tutor: retrieval, grounded answers, safety).
 **Decision (owner):** KICD permission will be requested before deployment/go-live. Until then curriculum data stays in the local development database only; the publishing gate stays enforced in code. Draft letter prepared.
 **Next:** 3.2c English parser (themes layout), content editing screen, then Phase 4 (lessons and learner navigation).
 
