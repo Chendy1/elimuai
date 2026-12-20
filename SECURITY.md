@@ -7,3 +7,5 @@ Known gaps, tracked for later phases: email verification; account lockout notifi
 Added in Phase 2.3a: role-based access control enforced in the backend (`require_permission`), least-privilege role matrix, protection of the last super administrator, and an audit log written in the same transaction as the change. Known gaps: audit log is not yet tamper-evident or exportable; no admin-initiated account suspension endpoint yet; no email-invite flow for staff accounts.
 
 Added in Phase 3.1: curriculum publishing is gated on human approval and on recorded written permission for every source document; published versions are read-only; learner reads require sign-in and show only published, approved content.
+
+Added in Phase 4.2b: AI output is validated and always lands as an unreviewed draft; calls are budgeted, rate limited and logged without content; provider keys come only from the environment; no learner data is sent to any provider; error messages never contain prompts, responses or keys.

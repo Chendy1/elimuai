@@ -2,7 +2,6 @@ export const GENERIC_ERROR = "Something went wrong. Please try again.";
 
 /** Turns an API error body into one friendly sentence. */
 export function errorMessage(data: unknown, status: number): string {
-  if (status === 429) return "Too many attempts. Please wait a few minutes and try again.";
   if (data && typeof data === "object" && "detail" in data) {
     const detail = (data as { detail: unknown }).detail;
     if (typeof detail === "string") return detail;
@@ -25,5 +24,7 @@ export function errorMessage(data: unknown, status: number): string {
       if (typeof first.msg === "string") return first.msg.replace(/^Value error, /, "");
     }
   }
+  // A rate limit with no message of its own: waiting is the right advice.
+  if (status === 429) return "Too many attempts. Please wait a few minutes and try again.";
   return GENERIC_ERROR;
 }

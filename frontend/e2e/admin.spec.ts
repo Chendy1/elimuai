@@ -54,6 +54,8 @@ async function mockAdmin(page: Page, roles: string[]) {
     edits: [] as { body: Record<string, unknown>; csrf: string }[],
   };
   await page.route("**/api/auth/me", (route) => route.fulfill(json(200, session(roles))));
+  // The lessons panel under a sub-strand asks for its lessons; there are none in these tests.
+  await page.route(/\/api\/admin\/lessons/, (route) => route.fulfill(json(200, [])));
   await page.route(/\/api\/admin\/curriculum\//, async (route) => {
     const req = route.request();
     const path = new URL(req.url()).pathname.replace("/api/admin/curriculum", "");

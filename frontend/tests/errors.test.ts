@@ -5,8 +5,14 @@ describe("errorMessage", () => {
   it("uses string details", () => {
     expect(errorMessage({ detail: "Invalid email or password." }, 401)).toBe("Invalid email or password.");
   });
-  it("explains rate limiting", () => {
-    expect(errorMessage({ detail: "x" }, 429)).toMatch(/Too many attempts/);
+  it("explains rate limiting when the server gives no message", () => {
+    expect(errorMessage(null, 429)).toMatch(/Too many attempts/);
+    expect(errorMessage({}, 429)).toMatch(/Too many attempts/);
+  });
+  it("prefers the server's own message on a 429, such as a spent AI budget", () => {
+    expect(errorMessage({ detail: "The monthly AI budget has been reached." }, 429)).toBe(
+      "The monthly AI budget has been reached.",
+    );
   });
   it("cleans validation errors", () => {
     const body = { detail: [{ loc: ["body"], msg: "Value error, Password must be 10 to 128 characters long." }] };

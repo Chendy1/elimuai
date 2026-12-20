@@ -15,6 +15,14 @@ class Settings(BaseSettings):
     frontend_url: str = "http://localhost:3000"
     session_ttl_hours: int = 336  # 14 days, absolute
     reset_token_ttl_minutes: int = 30
+    # AI drafting (Phase 4.2b). "fake" works offline and costs nothing.
+    llm_provider: str = "fake"
+    llm_model: str = "claude-sonnet-5-5"
+    llm_api_key: str | None = None
+    llm_max_tokens: int = 2000
+    ai_monthly_budget_usd: float = 5.0
+    ai_price_input_per_mtok: float = 3.0  # estimates only; check your provider's price list
+    ai_price_output_per_mtok: float = 15.0
 
     @property
     def cookie_secure(self) -> bool:
